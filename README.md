@@ -1,47 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# StockAlphas
 
-## Getting Started
+StockAlphas is a stock-analysis and portfolio-management project built around a Next.js application. The repository includes implementation notes for the frontend, API contracts, and machine-learning service integration.
 
-First, run the development server:
+> **Important:** This project is for software development and learning. Any market data, model output, or analysis must be independently verified. Nothing here is investment advice.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Technology
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The repository documentation describes a stack including:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Next.js and React
+- TypeScript and JavaScript
+- Tailwind CSS
+- Recharts and Framer Motion
+- Node.js API routes and an Express service
+- MongoDB with Mongoose
+- Authentication and stock-data integrations
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Check `package.json` and the implementation guides for the exact dependencies and current integration state.
 
-## Learn More
+## Getting started
 
-To learn more about Next.js, take a look at the following resources:
+1. Install a supported Node.js version.
+2. Install dependencies:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   ```bash
+   npm install
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. Configure the environment variables required by the integrations you intend to run. Never commit real API keys, database credentials, or session secrets.
+4. Start the Next.js development server:
 
-## Deploy on Vercel
+   ```bash
+   npm run dev
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+5. Open [http://localhost:3000](http://localhost:3000).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The repository also contains a `server/` directory. Review its own setup and environment requirements before starting that service; the frontend development command does not necessarily launch it.
 
+## Documentation guide
 
+| Document | What it covers |
+| --- | --- |
+| [Project summary](PROJECT_SUMMARY.md) | Product overview, structure, and technology choices |
+| [API documentation](API_DOCUMENTATION.md) | API endpoints and request/response details |
+| [Implementation guide](IMPLEMENTATION_GUIDE.md) | Implementation notes and setup guidance |
+| [Frontend sync guide](FRONTEND_SYNC_GUIDE.md) | Frontend/backend integration expectations |
+| [ML API guide](ML_API_GUIDE.md) | Machine-learning service integration |
 
+## Development checks
 
-## 🔧 Backend (Newly Added)
+Use the scripts defined in `package.json` for linting and production builds. Before opening a pull request, verify the relevant frontend and backend flows locally and confirm that no secrets or generated data are included.
 
-A basic Express backend has been implemented inside /server folder with:
+## Security and data handling
 
-- Watchlist API → POST /watchlist
-- Get Watchlist → GET /watchlist
-- Prediction API → GET /predict/:symbol
+- Keep `.env.local`, database credentials, API tokens, and session secrets out of Git.
+- Use test accounts and non-production data during local development.
+- Validate and handle external market-data and model responses before displaying them.
+- Do not treat model-generated predictions as guaranteed outcomes.
+
+## Scope and status
+
+The detailed guides are the source of truth for intended API behaviour and implementation details. Features described in planning or integration documents should not be assumed to be deployed or operational until verified in the running application.
